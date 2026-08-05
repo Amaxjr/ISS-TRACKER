@@ -1,10 +1,19 @@
-const map = L.map("map");
+import { initializeMap, updateISSMarker } from "./map.js";
+import { getISSData } from "./api.js";
 
-map.setView([0, 0], 2);
+initializeMap();
 
-L.tileLayer(
-    "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-    {
-        attribution: "&copy; OpenStreetMap contributors"
+async function loadISSData() {
+    try {
+        const data = await getISSData();
+
+        console.log(data);
+
+        updateISSMarker(data.latitude, data.longitude);
+
+    } catch (error) {
+        console.error(error);
     }
-).addTo(map);
+}
+
+loadISSData();
