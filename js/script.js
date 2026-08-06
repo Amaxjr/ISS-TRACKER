@@ -30,14 +30,14 @@ async function loadAstronautsData() {
 
         list.innerHTML = "";
 
-        data.people.forEach(person => {
-            const li = document.createElement("li");
-            li.innerHTML = `
-                <strong>${person.name}</strong>
-                <small>${person.spacecraft}</small>
-            `;
-            list.appendChild(li);
-        });
+data.people.forEach(person => {
+    const li = document.createElement("li");
+    li.innerHTML = `
+        <strong>${person.name}</strong>
+        <small>${person.spacecraft}</small>
+    `;
+    list.appendChild(li);
+});
     } catch (error) {
         console.error(error);
     }
