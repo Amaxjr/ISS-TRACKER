@@ -1,48 +1,51 @@
 # ISS Tracker
 
-ISS Tracker é um projeto web estático que monitora a Estação Espacial Internacional em tempo real.
-A aplicação exibe a posição atual, altitude, velocidade e a lista de astronautas a bordo, além de mostrar a ISS em um mapa interativo com atualização automática.
+ISS Tracker é uma aplicação web interativa que mostra a posição atual da Estação Espacial Internacional em tempo real.
+O projeto combina visual moderno, dados ao vivo e navegação responsiva para criar uma experiência de rastreamento confiável.
+
+![ISS Tracker preview](assets/screenshot-light.png)
+
+
+[![HTML](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)](https://developer.mozilla.org/pt-BR/docs/Web/HTML)
+[![CSS](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)](https://developer.mozilla.org/pt-BR/docs/Web/CSS)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript)
+[![Leaflet](https://img.shields.io/badge/Leaflet-199f4b?style=flat&logo=leaflet&logoColor=white)](https://leafletjs.com)
 
 ## 🌐 Visão Geral
 
-- Interface leve em HTML, CSS e JavaScript.
-- Mapa interativo criado com Leaflet e OpenStreetMap.
-- Dados de posição da ISS obtidos da API pública `https://api.wheretheiss.at/v1/satellites/25544`.
-- Lista de pessoas no espaço carregada de `https://corquaid.github.io/international-space-station-APIs/JSON/people-in-space.json`.
-- Atualização automática da posição a cada 5 segundos.
-- Modo escuro persistente com preferência armazenada no `localStorage`.
+- Interface leve construída com HTML5, CSS3, JavaScript (ES Modules), Leaflet + OpenStreetMap, APIs públicas da ISS.
+- Mapa interativo com Leaflet e OpenStreetMap.
+- Posição da ISS atualizada em tempo real a cada 5 segundos.
+- Exibição de latitude, longitude, altitude e velocidade.
+- Lista de astronautas atualmente no espaço.
+- Modo escuro com preferência salva no navegador.
 
-## 🚀 Funcionalidades
+## ✨ Features
 
-- Exibição de latitude e longitude da ISS.
-- Exibição de altitude e velocidade atuais.
-- Atualização automática do marcador no mapa e do painel de status.
-- Indicação de status ao vivo.
-- Lista de astronautas atualmente a bordo da ISS.
-- Botão de alternância de tema (claro / escuro).
+- ✅ Mapa interativo com marcador da ISS
+- 🚀 Dados de telemetria em tempo real
+- 🌙 Tema claro/escuro persistente
+- 👨‍🚀 Lista de tripulação atualizada
+- 🔄 Atualização automática a cada 5 segundos
+- 📱 Layout responsivo para mobile e desktop
 
-## 🧭 Arquivos principais
+## 🧭 Estrutura do projeto
 
-- `index.html` - Estrutura da página e chamadas aos scripts.
-- `css/style.css` - Estilo visual, layout responsivo e modo escuro.
-- `js/script.js` - Lógica principal de carregamento de dados, atualização da interface e alternância de tema.
-- `js/api.js` - Chamadas para APIs externas.
-- `js/map.js` - Inicialização do mapa Leaflet e atualização do marcador da ISS.
-- `assets/iss-icon.png` - Ícone usado para o marcador da ISS no mapa.
-
-## 🛠️ Tecnologias usadas
-
-- HTML5
-- CSS3
-- JavaScript moderno (ES Modules)
-- Leaflet
-- OpenStreetMap
-- APIs públicas para dados da ISS e astronautas
-
-## 🖼️ Screenshots
-
-- `assets/screenshot-light.png` — captura de tela em modo claro.
-- `assets/screenshot-dark.png` — captura de tela em modo escuro.
+```text
+ISS TRACKER/
+├── assets/
+│   ├── iss-icon.png
+│   ├── screenshot-dark.png
+│   └── screenshot-light.png
+├── css/
+│   └── style.css
+├── js/
+│   ├── api.js
+│   ├── map.js
+│   └── script.js
+├── index.html
+└── LICENSE
+```
 
 ## 🌍 Demonstração online
 
@@ -50,15 +53,25 @@ O projeto está hospedado em: https://isstraacker.netlify.app
 
 ## 📦 Como executar
 
-1. Abra o arquivo `index.html` diretamente no navegador.
-2. Ou execute em um servidor local para evitar possíveis restrições de CORS:
+Para abrir localmente, você pode usar uma extensão como **Live Server** ou qualquer servidor HTTP simples.
+
+### Usando Live Server
+
+1. Instale a extensão Live Server no VS Code.
+2. Clique em **Go Live**.
+3. Acesse a URL exibida pelo servidor.
+
+### Usando Python
 
 ```bash
-# Exemplo usando Python 3
 python -m http.server 8000
 ```
 
-3. Acesse `http://localhost:8000` no navegador.
+### Usando Node.js
+
+```bash
+npx serve .
+```
 
 ## 🔌 Dependências externas
 
@@ -75,12 +88,12 @@ python -m http.server 8000
 
 - O projeto depende de internet para carregar o mapa e as APIs.
 - A atualização de posição ocorre a cada 5 segundos.
-- A preferência por modo escuro é salva no navegador.
+- O modo escuro é salvo no `localStorage`.
 
 ## 🤝 Contribuição
 
-Fique à vontade para melhorar o estilo, adicionar novos dados ou criar suporte para outras satélites e APIs.
+Contribuições são bem-vindas: novos dados, melhorias no visual ou suporte a outros satélites são ótimas adições.
 
 ## 📄 Licença
 
-Verifique o arquivo `LICENSE` do repositório para os termos de licenciamento.
+Veja o arquivo `LICENSE` para os termos de licenciamento.
