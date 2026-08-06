@@ -26,19 +26,23 @@ async function loadISSData() {
 async function loadAstronautsData() {
     try {
         const data = await getAstronautsData();
-        const astronautsList = document.getElementById("astronauts-list");
-        astronautsList.innerHTML = "";
 
-        data.people.forEach((person) => {
-            const listItem = document.createElement("li");
+        const list = document.getElementById("astronauts-list");
+
+        list.innerHTML = "";
+
+        data.people_in_space.forEach(person => {
+            const li = document.createElement("li");
             listItem.innerHTML = `
                 <strong>${person.name}</strong>
                 <small>${person.craft}</small>
             `;
-            astronautsList.appendChild(listItem);
+            li.textContent = `${person.name} - ${person.spacecraft}`;
+
+            list.appendChild(li);
         });
 
-    } catch (error) {
+    } catch(error) {
         console.error(error);
     }
 }
