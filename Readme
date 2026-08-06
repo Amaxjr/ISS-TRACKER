@@ -1,0 +1,86 @@
+# ISS Tracker
+
+ISS Tracker é um projeto web estático que monitora a Estação Espacial Internacional em tempo real.
+A aplicação exibe a posição atual, altitude, velocidade e a lista de astronautas a bordo, além de mostrar a ISS em um mapa interativo com atualização automática.
+
+## 🌐 Visão Geral
+
+- Interface leve em HTML, CSS e JavaScript.
+- Mapa interativo criado com Leaflet e OpenStreetMap.
+- Dados de posição da ISS obtidos da API pública `https://api.wheretheiss.at/v1/satellites/25544`.
+- Lista de pessoas no espaço carregada de `https://corquaid.github.io/international-space-station-APIs/JSON/people-in-space.json`.
+- Atualização automática da posição a cada 5 segundos.
+- Modo escuro persistente com preferência armazenada no `localStorage`.
+
+## 🚀 Funcionalidades
+
+- Exibição de latitude e longitude da ISS.
+- Exibição de altitude e velocidade atuais.
+- Atualização automática do marcador no mapa e do painel de status.
+- Indicação de status ao vivo.
+- Lista de astronautas atualmente a bordo da ISS.
+- Botão de alternância de tema (claro / escuro).
+
+## 🧭 Arquivos principais
+
+- `index.html` - Estrutura da página e chamadas aos scripts.
+- `css/style.css` - Estilo visual, layout responsivo e modo escuro.
+- `js/script.js` - Lógica principal de carregamento de dados, atualização da interface e alternância de tema.
+- `js/api.js` - Chamadas para APIs externas.
+- `js/map.js` - Inicialização do mapa Leaflet e atualização do marcador da ISS.
+- `assets/iss-icon.png` - Ícone usado para o marcador da ISS no mapa.
+
+## 🛠️ Tecnologias usadas
+
+- HTML5
+- CSS3
+- JavaScript moderno (ES Modules)
+- Leaflet
+- OpenStreetMap
+- APIs públicas para dados da ISS e astronautas
+
+## 🖼️ Screenshots
+
+- `assets/screenshot-light.png` — captura de tela em modo claro.
+- `assets/screenshot-dark.png` — captura de tela em modo escuro.
+
+## 🌍 Demonstração online
+
+O projeto está hospedado em: https://isstraacker.netlify.app
+
+## 📦 Como executar
+
+1. Abra o arquivo `index.html` diretamente no navegador.
+2. Ou execute em um servidor local para evitar possíveis restrições de CORS:
+
+```bash
+# Exemplo usando Python 3
+python -m http.server 8000
+```
+
+3. Acesse `http://localhost:8000` no navegador.
+
+## 🔌 Dependências externas
+
+- `https://unpkg.com/leaflet@1.9.4/dist/leaflet.css`
+- `https://unpkg.com/leaflet@1.9.4/dist/leaflet.js`
+- `https://tile.openstreetmap.org/{z}/{x}/{y}.png`
+
+## 📡 APIs utilizadas
+
+- Posição da ISS: `https://api.wheretheiss.at/v1/satellites/25544`
+- Pessoas no espaço: `https://corquaid.github.io/international-space-station-APIs/JSON/people-in-space.json`
+
+## 🧪 Observações
+
+- O projeto depende de internet para carregar o mapa e as APIs.
+- A atualização de posição ocorre a cada 5 segundos.
+- A preferência por modo escuro é salva no navegador.
+
+## 🤝 Contribuição
+
+Fique à vontade para melhorar o estilo, adicionar novos dados ou criar suporte para outras satélites e APIs.
+
+## 📄 Licença
+
+Verifique o arquivo `LICENSE` do repositório para os termos de licenciamento.
