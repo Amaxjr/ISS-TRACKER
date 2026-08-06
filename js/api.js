@@ -8,13 +8,9 @@ export async function getISSData() {
     return await response.json();
 }
 export async function getAstronautsData() {
-    const response = await fetch(
-        "https://corquaid.github.io/international-space-station-APIs/JSON/people-in-space.json"
-    );
-
+    const response = await fetch("http://api.open-notify.org/astros.json");
     if (!response.ok) {
-        throw new Error("Failed to fetch astronauts");
+        throw new Error("Failed to fetch astronauts data");
     }
-
     return await response.json();
 }
