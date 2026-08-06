@@ -261,6 +261,85 @@ footer p {
     font-size: 0.95rem;
 }
 
+/* 1. Cores padrão (Modo Claro) */
+:root {
+  --bg-principal: #ffffff;
+  --bg-secoes: #f4f4f4;
+  --texto-principal: #333333;
+}
+
+/* 2. Cores quando o body estiver com a classe .dark-mode */
+body.dark-mode {
+  --bg-principal: #121212;
+  --bg-secoes: #1e1e1e;
+  --texto-principal: #ffffff;
+}
+
+/* 3. Aplique as variáveis nos seus elementos existentes */
+body {
+  background-color: var(--bg-principal);
+  color: var(--texto-principal);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Exemplo de aplicação nas seções do seu painel */
+section, main {
+  background-color: var(--bg-secoes);
+  color: var(--texto-principal);
+}
+footer {
+  background-color: var(--bg-secoes);
+  color: var(--texto-principal);
+}
+
+/* Botão de Alternar Tema */
+
+.dark-mode-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.15);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+.dark-mode-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.2);
+}
+
+.dark-mode-toggle:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.15);
+}
+
+.dark-mode-toggle:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+body.dark-mode .dark-mode-toggle {
+    background-color: var(--bg-secoes);
+    color: var(--texto-principal);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
 /* Responsividade */
 
 @media (max-width: 768px) {
@@ -288,6 +367,13 @@ footer p {
         width: 100%;
         min-width: 0;
     }
+
+    .dark-mode-toggle {
+        top: 14px;
+        right: 14px;
+        padding: 8px 14px;
+        font-size: 0.85rem;
+    }
 }
 
 @media (max-width: 480px) {
@@ -309,6 +395,11 @@ footer p {
 
     .status p {
         gap: 15px;
+    }
+
+    .dark-mode-toggle {
+        padding: 7px 12px;
+        font-size: 0.8rem;
     }
 }
 

@@ -42,6 +42,29 @@ data.people.forEach(person => {
         console.error(error);
     }
 }
+// Coloque este bloco no final ou no início do seu arquivo js/script.js
+
+document.addEventListener('DOMContentLoaded', () => {
+  const darkModeToggle = document.getElementById('dark-mode-toggle');
+
+  // Verifica se o usuário já tinha salvo a preferência antes
+  if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark-mode');
+  }
+
+  // Escuta o clique do botão
+  darkModeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    
+    // Salva a escolha do usuário no navegador
+    if (document.body.classList.contains('dark-mode')) {
+      localStorage.setItem('theme', 'dark');
+    } else {
+      localStorage.setItem('theme', 'light');
+    }
+  });
+});
+
 
 loadISSData();
 loadAstronautsData();
